@@ -263,7 +263,7 @@ const Configurator = forwardRef(function Configurator({ state, active = true }, 
   useEffect(() => applyFinish(mats, state), [mats, state])
 
   return (
-    <Canvas frameloop={active ? 'always' : 'never'} camera={{ position: [3.6, 2.3, 4.4], fov: 38 }} dpr={dpr}
+    <Canvas frameloop={active ? 'always' : 'never'} camera={{ position: window.innerWidth < 640 ? [4.3, 2.6, 5.3] : [3.6, 2.3, 4.4], fov: 38 }} dpr={dpr}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping }}>
       <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(Math.min(2, window.devicePixelRatio))} flipflops={3} onFallback={() => setDpr(1)} />
       <Suspense fallback={null}><Lighting name={state.ambience} lit={state.lit} /></Suspense>

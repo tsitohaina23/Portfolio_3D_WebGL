@@ -45,6 +45,19 @@ function Scene({ fallback, children }) {
   )
 }
 
+// on phones, long technical lists fold behind a button: the page stays short and readable
+function Points({ items, label }) {
+  const [wide] = useState(() => typeof window === 'undefined' || window.matchMedia('(min-width: 861px)').matches)
+  const list = <ul className="points">{items.map((p) => <li key={p}>{p}</li>)}</ul>
+  if (wide) return list
+  return (
+    <details className="more">
+      <summary>{label} ({items.length})</summary>
+      {list}
+    </details>
+  )
+}
+
 function SectionHead({ kicker, title, id }) {
   return (
     <header className="sec-head">
@@ -79,6 +92,7 @@ function Hero({ t, tier, setTier, quality }) {
         <div className="actions">
           <a className="btn" href="#demos">{t.hero.cta}</a>
           <a className="btn ghost" href="#contact">{t.hero.contact}</a>
+          <a className="btn ghost" href={`./${t.cvFile}`} download>{t.cv}</a>
         </div>
         <p className="remote">{t.hero.remote}</p>
       </div>
@@ -105,13 +119,13 @@ function Hero({ t, tier, setTier, quality }) {
   )
 }
 
-function FibresText({ t }) {
+function FibresText({ t, more }) {
   return (
     <article className="demo" aria-labelledby="d-fibres">
       <span className="tag">{t.tag}</span>
       <h3 id="d-fibres">{t.title}</h3>
       <p>{t.text}</p>
-      <ul className="points">{t.points.map((p) => <li key={p}>{p}</li>)}</ul>
+      <Points items={t.points} label={more} />
       <p className="hint"><a href="#top">↑ {t.try}</a></p>
     </article>
   )
@@ -155,6 +169,8 @@ function Story({ t, fallback, tier, setTier }) {
           <h3 id="d-story">{t.title}</h3>
           <p>{t.text}</p>
         </div>
+        {/* phones: the current step sits in the pinned frame, above the progress bar */}
+        <div className="story-card" aria-hidden="true" key={step}><h4>{t.steps[step].title}</h4><p>{t.steps[step].text}</p></div>
         <div className="story-bar" aria-hidden="true"><i style={{ transform: `scaleX(${(step + 1) / 4})` }} /></div>
       </div>
       <ol className="story-steps">
@@ -170,7 +186,7 @@ function Story({ t, fallback, tier, setTier }) {
 }
 
 /* ---------- UV unwrapping and textures ---------- */
-function Texturing({ t, fallback, tier }) {
+function Texturing({ t, fallback, tier, more }) {
   const { ref, near, visible } = useInView('100% 0px')
   const shown = usePageVisible()
   return (
@@ -178,7 +194,7 @@ function Texturing({ t, fallback, tier }) {
       <span className="tag">{t.tag}</span>
       <h3 id="d-tex">{t.title}</h3>
       <p>{t.text}</p>
-      <ul className="points">{t.points.map((p) => <li key={p}>{p}</li>)}</ul>
+      <Points items={t.points} label={more} />
       <div ref={ref} className="tex-wrap">
         {near && (
           <Scene fallback={fallback}>
@@ -341,13 +357,13 @@ export default function App() {
 
         <section id="demos" className="section" aria-labelledby="demos-title">
           <SectionHead kicker={t.demos.kicker} title={t.demos.title} id="demos-title" />
-          <FibresText t={t.demos.fibres} />
+          <FibresText t={t.demos.fibres} more={t.more} />
         </section>
 
         <Story t={t.demos.story} fallback={t.fallback} tier={tier} setTier={setTier} />
 
         <section className="section" aria-label={t.demos.texture.title}>
-          <Texturing t={t.demos.texture} fallback={t.fallback} tier={tier} />
+          <Texturing t={t.demos.texture} fallback={t.fallback} tier={tier} more={t.more} />
           <Lab t={t.demos.lab} fallback={t.fallback} />
           <Particles t={t.demos.particles} fallback={t.fallback} />
         </section>
@@ -358,11 +374,11 @@ export default function App() {
           <div className="table-wrap">
             <table>
               <thead><tr>{t.method.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
-              <tbody>{t.method.rows.map((r) => <tr key={r[0]}>{r.map((c, i) => (i === 0 ? <th key={c} scope="row">{c}</th> : <td key={c}>{c}</td>))}</tr>)}</tbody>
+              <tbody>{t.method.rows.map((r) => <tr key={r[0]}>{r.map((c, i) => (i === 0 ? <th key={c} scope="row">{c}</th> : <td key={c} data-label={t.method.head[i]}>{c}</td>))}</tr>)}</tbody>
             </table>
           </div>
           <h3>{t.method.perfTitle}</h3>
-          <ul className="points">{t.method.perf.map((p) => <li key={p}>{p}</li>)}</ul>
+          <Points items={t.method.perf} label={t.more} />
         </section>
 
         <section id="path" className="section" aria-labelledby="path-title">
@@ -386,6 +402,7 @@ export default function App() {
             <a className="btn" href={`mailto:${LINKS.email}`}>{t.contact.mail}</a>
             <a className="btn ghost" href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
             <a className="btn ghost" href={LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
+            <a className="btn ghost" href={`./${t.cvFile}`} download>{t.cv}</a>
           </div>
         </section>
       </main>

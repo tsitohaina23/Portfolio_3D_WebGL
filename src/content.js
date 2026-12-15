@@ -10,6 +10,9 @@ export const CONTENT = {
   fr: {
     docTitle: 'Sitraka Tsitohaina RAJOELISOLO · Développeur 3D temps réel (Three.js / WebGL)',
     skip: 'Aller au contenu',
+    more: 'Détails techniques',
+    cv: 'Télécharger le CV (PDF)',
+    cvFile: 'CV_3D_Tsitohaina_RAJOELISOLO_FR.pdf',
     nav: { demos: 'Démos', method: 'Méthode', path: 'Parcours', contact: 'Contact' },
     hero: {
       kicker: 'Développeur 3D temps réel · Three.js / WebGL',
@@ -132,6 +135,9 @@ export const CONTENT = {
   en: {
     docTitle: 'Sitraka Tsitohaina RAJOELISOLO · Real-time 3D developer (Three.js / WebGL)',
     skip: 'Skip to content',
+    more: 'Technical details',
+    cv: 'Download CV (PDF)',
+    cvFile: 'CV_3D_Tsitohaina_RAJOELISOLO_EN.pdf',
     nav: { demos: 'Demos', method: 'Method', path: 'Experience', contact: 'Contact' },
     hero: {
       kicker: 'Real-time 3D developer · Three.js / WebGL',

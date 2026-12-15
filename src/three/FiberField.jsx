@@ -277,7 +277,7 @@ function Fibres({ count, segments, width, wind, pulse }) {
 
   const wide = viewport.aspect > 1.15
   return (
-    <group position={[wide ? viewport.width * 0.24 : 0, wide ? -0.15 : 0.35, 0]} scale={wide ? 1.15 : 0.8}>
+    <group position={[wide ? viewport.width * 0.24 : 0, wide ? -0.15 : 0.7, 0]} scale={wide ? 1.15 : 1.4}>
       <group ref={group} rotation={[0.12, 0, 0]}>
         <Base />
         <mesh geometry={field.geo} frustumCulled={false}>

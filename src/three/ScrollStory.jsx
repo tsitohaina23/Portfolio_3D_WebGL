@@ -158,8 +158,8 @@ function Scene({ progressRef, tier }) {
     // phase A: the device comes forward through the glass
     const a = ease(span(p, 0.02, 0.42))
     const out = ease(span(p, 0.42, 0.6))
-    const k = narrow ? 0.55 : 1
-    const dy = narrow ? -0.35 : 0
+    const k = narrow ? 0.6 : 1
+    const dy = narrow ? -0.1 : 0
     glass.current.scale.setScalar(k)
     glass.current.position.set(lerp(0, -3.2, a) * k, 0.1 + dy, lerp(0, -0.6, a))
     glass.current.rotation.y = lerp(-0.18, 0.7, a)
@@ -169,7 +169,7 @@ function Scene({ progressRef, tier }) {
 
     const ph = phone.current
     ph.position.set(lerp(0.15, 0.7, a) * k * k + out * 2.6, lerp(-0.05, 0, a) + out * 0.3 + dy, lerp(-1.7, 1.2, a) - out * 2.2)
-    ph.scale.setScalar(lerp(0.62, 1.12, a) * (1 - out * 0.45) * (narrow ? 0.62 : 1))
+    ph.scale.setScalar(lerp(0.62, 1.12, a) * (1 - out * 0.45) * (narrow ? 0.8 : 1))
     ph.rotation.set(0, lerp(0.55, -0.22, a) + Math.sin(time * 0.6) * 0.04, lerp(0.05, 0, a))
     screenUniforms.uOn.value = lerp(0.25, 1, a)
     screenUniforms.uTime.value = time
@@ -181,8 +181,8 @@ function Scene({ progressRef, tier }) {
     const p3 = span(p, 0.8, 1.0)
     const r = ribbon.current
     r.visible = show > 0.001
-    r.scale.setScalar((narrow ? 0.62 : 1.05) * show)
-    r.position.set(viewportShift.current, narrow ? -0.45 : -0.15, 0)
+    r.scale.setScalar((narrow ? 0.55 : 1.05) * show)
+    r.position.set(viewportShift.current, narrow ? -0.05 : -0.15, 0)
     r.rotation.set(0.45 + Math.sin(time * 0.3) * 0.05, time * 0.12 * (REDUCED_MOTION ? 0 : 1) + p * 2.0, 0.15)
     const u = ribbonUniforms
     u.uTime.value = time
