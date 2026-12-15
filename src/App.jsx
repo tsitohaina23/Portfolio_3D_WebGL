@@ -22,9 +22,23 @@ function storedLang() {
 }
 
 // a crashed scene must never take the page down: the text stays, the canvas is replaced by its poster
+// After a new deployment, a page left open still asks for the old scene files, which no longer
+// exist: reload once to get the new version instead of showing the poster.
+const STALE = /dynamically imported module|Importing a module script failed|error loading dynamically|ChunkLoadError/i
+// the page stayed up after loading: allow one automatic reload again for a later deployment
+setTimeout(() => { try { sessionStorage.removeItem('reloaded') } catch { /* storage blocked */ } }, 15000)
 class Safe3D extends Component {
   constructor(props) { super(props); this.state = { failed: false } }
   static getDerivedStateFromError() { return { failed: true } }
+  componentDidCatch(error) {
+    console.error('3D scene failed:', error)
+    try {
+      if (STALE.test(String(error?.message)) && !sessionStorage.getItem('reloaded')) {
+        sessionStorage.setItem('reloaded', '1')
+        window.location.reload()
+      }
+    } catch { /* storage blocked: keep the poster */ }
+  }
   render() { return this.state.failed ? <Poster text={this.props.fallback} /> : this.props.children }
 }
 
